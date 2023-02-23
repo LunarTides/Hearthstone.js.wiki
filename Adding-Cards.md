@@ -66,7 +66,7 @@ cast(plr, game, self) {
     // Discover needs a list to choose the 3 cards from.
     let list = Object.values(game.functions.getCards()); // This will get all the cards currently in the game, excluding uncollectible cards.
     list = list.filter(c => c.type == "Minion" && c.mana >= 5); // Filter out cards that aren't minions and that cost less than 5.
-    list = list.filter(m => [plr.heroClass, "Neutral"].includes(m.class)); // Filter out cards that isn't from the player's class. Example: If the player is a Priest, only show Priest or Neutral cards.
+    list = list.filter(m => game.functions.validateClass(plr, m)); // Filter out cards that isn't from the player's class. Example: If the player is a Priest, only show Priest or Neutral cards.
     if (list.length == 0) return; // If there are no cards that meet this criteria, stop execution.
 
     // discover(prompt, listOfCardsToChooseFrom, amountOfCardsToChooseFrom = 3, addTheCardToYourHand = true, makeACopyOfTheCardBeforeAddingItToYourHand = true)
