@@ -1,0 +1,22 @@
+In order to play Hearthstone.js, you will need [Node.js](https://nodejs.org/en/) and optionally [Git](https://git-scm.com/download/win).
+
+# Downloading
+## Downloading with Git (Recommended)
+This is recommended since you can type `git pull` in order to get the newest changes instantly instead of redownloading every time.
+
+1. Open the Command Prompt / Terminal or an alternative.
+2. Navigate to a folder, for example the Downloads folder.
+3. Type `git clone https://github.com/Keatpole/Hearthstone.js.git`
+4. Navigate into the created folder.
+5. Go to Running
+
+## Downloading without Git
+1. Go to the [Github page of Hearthstone.js](https://github.com/Keatpole/Hearthstone.js)
+2. Press the green "Code" button then press "Download ZIP".
+3. Extract the zip file into a folder.
+4. Go to Running
+
+# Running
+> All ".bat" files have a ".sh" counterpart. Use the ".bat" files if you are on Windows, and the ".sh" files if you are on Linux.
+
+Make sure you have Node.js installed, open `setup.bat` then open `run.bat`
