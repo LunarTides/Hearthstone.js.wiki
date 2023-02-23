@@ -7,3 +7,5 @@
 
 ## Adding Things
 [Adding Cards](https://github.com/Keatpole/Hearthstone.js/wiki/Adding-Cards)
+
+[Making a Deck](https://github.com/Keatpole/Hearthstone.js/wiki/Making-a-Deck)
