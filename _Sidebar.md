@@ -1,0 +1,6 @@
+## Playing
+[Home](https://github.com/Keatpole/Hearthstone.js/wiki)
+
+[Setting Up](https://github.com/Keatpole/Hearthstone.js/wiki/Setting-Up)
+
+[Playing](https://github.com/Keatpole/Hearthstone.js/wiki/Playing)
