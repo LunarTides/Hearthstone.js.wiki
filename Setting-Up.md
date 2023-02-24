@@ -1,4 +1,4 @@
-In order to play Hearthstone.js, you will need [Node.js](https://nodejs.org/en/) and optionally [Git](https://git-scm.com/download/win).
+In order to play Hearthstone.js, you will need [Node.js](https://nodejs.org/en/) and optionally [Git](https://git-scm.com/downloads).
 
 # Downloading
 ## Downloading with Git (Recommended)
