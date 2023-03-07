@@ -2,12 +2,9 @@
 
 In order to add a card. It is highly recommended to use the Card Creator Tool.
 
-1. Navigate to the Hearthstone.js folder, if not there already.
-2. Open the `card_creator` folder.
-3. Open `setup.bat`.
-4. Open Command Prompt or alternative.
-5. Navigate to the `card_creator` folder.
-6. Open `run.bat` from the command prompt.
+1. Open the Hearthstone.js Runner again by opening "run.bat" in the Hearthstone.js folder.
+2. Type "m" to enable Developer Mode.
+3. Type "c" to open the card creator.
 
 # Making a card with the card creator
 ## Making a Minion
