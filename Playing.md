@@ -1,6 +1,8 @@
 > Before you play, I recommend checking out the `config.json` file, and setting the `"debug": true` to `"debug": false`, and setting `"P2AI": true` to `"P2AI": false`.
 
 # Setup
+Once Hearthstone.js is open, the game will ask you if you want to Play, Create a Deck, etc... Type "play" to proceed.
+
 Once Hearthstone.js is open, the game will ask for a deckcode. Consult `decks.json` for a list of decks, or you can make your own in [Making a Deck](https://github.com/Keatpole/Hearthstone.js/wiki/Making-a-Deck).
 
 After this, you mulligan cards. You will see your hand and need to decide which cards to mulligan. The cards in your hand are given a number, left-to-right: "1, 2, 3, ...". So if you want to mulligan your left-most card you type `1`. If you want to mulligan your two left-most cards you type `12`. If you want to mulligan your first and third card you type `13`.
