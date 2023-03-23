@@ -18,8 +18,8 @@ In order to add a card. It is highly recommended to use the Card Creator Tool.
 7. `Tribe` is the text in the middle of the attack and health of a minion in Hearthstone. This can be `Dragon`, `Naga`, `Beast`, etc...
 8. `Class` is the class the minion belongs to. Example: `Priest`, `Hunter`, `Mage`, etc...
 9. `Rarity` is also self explanatory.
-10. `Set` is the set the minion was introduced.
-11. `Keywords` is the keywords a minion has. Example: `Taunt`, `Rush`, `Divine Spirit`, etc... The format looks like this: `Keyword1,Keyword2,Keyword3,...`
+10. `Set` is the set the minion was introduced. **(NOTE: This was removed in commit `af61ea3`)**
+11. `Keywords` is the keywords a minion has. Example: `Taunt`, `Rush`, `Divine Spirit`, etc... The format looks like this: `Keyword1, Keyword2, Keyword3, ...`
 12. `Uncollectible` is if the card should not be allowed in a deck. Uncollectible cards can still be explicitly summoned by other minions.
 
 After all this has been filled out, it will show you where the card file was created. If you have vim installed, it will open vim to that location. If not you need to navigate to the card file and open it with your favorite code editor.
