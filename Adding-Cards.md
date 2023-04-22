@@ -56,7 +56,13 @@ After you have the card open in your favorite code editor, it is time to work on
 
 Once you are on the line shown in the image above, you can write actual logic. The `plr` is the player the card belongs to, the `game` is the entire game (you can also access the interact and functions module from this), the `self` is the actual card played. Look at the source code for different things you can do.
 
+More accurately:
+1. The `plr` variable is an instance of the `Player` class as defined in `src\player.js`, look in there for the different functions you can call.
+2. The `game` variable is an instance of the `Game` class as defined in `src\game.js`, ^^^^^^^^^^^^^^^^^^^^^^
+3. The `self` variable is an instance of the `Card` class as defined in `src\card.js`.
+
 ## Example
+> If you want more examples, there are tons of examples in the form of cards already implemented in the game. Search for cards you know exists in vanilla Hearthstone, that also is added here, and look at it's implementation and try to understand the code.
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
 ```js
