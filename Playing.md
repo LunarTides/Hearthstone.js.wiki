@@ -5,7 +5,7 @@ Once Hearthstone.js is open, the game will ask you if you want to Play, Create a
 
 The game will then ask for a deckcode. Consult `decks.json` for a list of decks, or you can make your own in [Making a Deck](https://github.com/Keatpole/Hearthstone.js/wiki/Making-a-Deck).
 
-After this, you mulligan cards. You will see your hand and need to decide which cards to mulligan. The cards in your hand are given a number, left-to-right: "1, 2, 3, ...". So if you want to mulligan your left-most card you type `1`. If you want to mulligan your two left-most cards you type `12`. If you want to mulligan your first and third card you type `13`.
+After this, you mulligan cards. You will see your hand and need to decide which cards to mulligan. The cards in your hand are given a number, top-to-bottom: "1, 2, 3, ...". So if you want to mulligan your top-most card you type `1`. If you want to mulligan your two top-most cards you type `12`. If you want to mulligan your top and third-from-the-top card you type `13`.
 
 # Playing
 > Type `help` to see a list of commands if you're lost.
