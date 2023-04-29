@@ -8,6 +8,7 @@ If you plan on adding a card that is already implemented in Hearthstone. Skip th
 1. Open the Hearthstone.js Runner again by opening "run.bat" in the Hearthstone.js folder.
 2. Type "m" to enable Developer Mode.
 3. Type "c" to open the card creator.
+4. Type "c" again to make a custom card.
 
 ## Making a card with the card creator
 ### Making a Minion
@@ -37,17 +38,16 @@ After all this has been filled out, it will show you where the card file was cre
 2. `Spell Class` is a spells version of a `Tribe`. This can be `Holy`, `Shadow`, `Fire`, etc...
 
 # Adding a Vanilla card
-1. Open the Hearthstone.js directory in explorer.
-2. Go to `card_creator/generator`.
-3. Run `setup.bat`.
-4. Run `generate.bat`.
-5. Run `run.bat`.
-6. It will ask if you want the card to actually be created. If not, it will only tell you what the card _would_ look like if it was created. This is useful for debugging.
-7. Type in the name of the card as it is in Hearthstone.
-8. If there are multiple cards with the same name, it will ask you to choose one.
-9. It will then ask you for a `override name`. This is like the opposite of `display name` as described in "Making a Custom card". If you put something in here, the name of the card would instead be its display name. Let's say you wanted to add `Plant` from Hearthstone. You would then set `override name` to something like `<card that summoned it> Plant` instead, and `Plant` becomes it's display name.
-10. Open the file created in your favorite code editor.
-11. Go to "Editing Logic"
+1. Open the Hearthstone.js Runner again by opening "run.bat" in the Hearthstone.js folder.
+2. Type "m" to enable Developer Mode.
+3. Type "c" to open the card creator.
+4. Type "v" to make a vanilla card.
+5. It will ask if you want the card to actually be created. If not, it will only tell you what the card _would_ look like if it was created. This is useful for debugging.
+6. Type in the name of the card as it is in Hearthstone.
+7. If there are multiple cards with the same name, it will ask you to choose one.
+8. It will then ask you for a `override name`. This is like the opposite of `display name` as described in "Making a Custom card". If you put something in here, the name of the card would instead be its display name. Let's say you wanted to add `Plant` from Hearthstone. You would then set `override name` to something like `<card that summoned it> Plant` instead, and `Plant` becomes it's display name.
+9. Open the file created in your favorite code editor.
+10. Go to "Editing Logic"
 
 # Editing Logic
 ![](https://i.imgur.com/XJTkbX8.png)
