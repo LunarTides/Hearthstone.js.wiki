@@ -91,7 +91,9 @@ cast(plr, game, self) {
     list = list.filter(m => game.functions.validateClass(plr, m)); // Filter out cards that isn't from the player's class. Example: If the player is a Priest, only show Priest or Neutral cards.
     if (list.length == 0) return; // If there are no cards that meet this criteria, stop execution.
 
-    // discover(prompt, listOfCardsToChooseFrom, amountOfCardsToChooseFrom = 3, addTheCardToYourHand = true, makeACopyOfTheCardBeforeAddingItToYourHand = true)
-    game.interact.discover("Discover a minion that costs (5) or more", list); // Discover a card
+    // discover(prompt, listOfCardsToChooseFrom, amountOfCardsToChooseFrom = 3)
+    let minion = game.interact.discover("Discover a minion that costs (5) or more", list); // Discover a card
+    // minion = minion.imperfectCopy(); // Make a copy of the card. This isn't required since the list is from `functions.getCards`, but do this if you got the list from, for example, the players' hands or decks.
+    plr.addToHand(minion);
 }
 ```
