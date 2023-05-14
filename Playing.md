@@ -1,5 +1,3 @@
-> Before you play, I recommend checking out the `config.json` file, and setting the `"debug": true` to `"debug": false`, and setting `"P2AI": true` to `"P2AI": false`.
-
 # Setup
 Once Hearthstone.js is open, the game will ask you if you want to Play, Create a Deck, etc... Type "play" to proceed.
 
