@@ -7,7 +7,8 @@ This is recommended since you can type `git pull` in order to get the newest cha
 1. Open the Command Prompt / Terminal or an alternative.
 2. Navigate to a folder, for example the Downloads folder.
 3. Type `git clone https://github.com/LunarTides/Hearthstone.js.git`
-4. Navigate into the created folder.
+4. Navigate into the created folder using the terminal: `cd Hearthstone.js`
+5. Type `git checkout main`
 5. Go to Running
 
 ## Downloading without Git
