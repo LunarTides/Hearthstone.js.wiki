@@ -88,10 +88,10 @@ cast(plr, game, self) {
     // Discover needs a list to choose the 3 cards from.
     let list = game.functions.getCards(); // This will get all the cards currently in the game, excluding uncollectible cards.
     list = list.filter(c => c.type == "Minion" && c.mana >= 5); // Filter out cards that aren't minions and that cost less than 5.
-    list = list.filter(m => game.functions.validateClass(plr, m)); // Filter out cards that isn't from the player's class. Example: If the player is a Priest, only show Priest or Neutral cards.
     if (list.length == 0) return; // If there are no cards that meet this criteria, stop execution.
 
-    // discover(prompt, listOfCardsToChooseFrom, amountOfCardsToChooseFrom = 3)
+    // Discover filters out cards that arent from the player's class. Example: If the player is a Priest, only include Priest and Neutral cards. You can disable this using the flag after `list`.
+    // discover(prompt, listOfCardsToChooseFrom, filterOutCardsWithANonMatchingClass = true, amountOfCardsToChooseFrom = 3)
     let minion = game.interact.discover("Discover a minion that costs (5) or more", list); // Discover a card
     // minion = minion.imperfectCopy(); // Make a copy of the card. This isn't required since the list is from `functions.getCards`, but do this if you got the list from, for example, the players' hands or decks.
     plr.addToHand(minion);
