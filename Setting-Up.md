@@ -12,7 +12,7 @@ This is recommended since you can type `git pull` in order to get the newest cha
 5. Go to Running
 
 ## Downloading without Git
-1. Go to the [Github page of Hearthstone.js](https://github.com/LunarTides/Hearthstone.js)
+1. Go to the [Github page of Hearthstone.js](https://github.com/LunarTides/Hearthstone.js/tree/main)
 2. Press the green "Code" button then press "Download ZIP".
 3. Extract the zip file into a folder.
 4. Go to Running
