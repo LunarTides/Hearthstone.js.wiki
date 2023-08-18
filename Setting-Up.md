@@ -20,4 +20,4 @@ This is recommended since you can type `git pull` in order to get the newest cha
 # Running
 > All ".bat" files have a ".sh" counterpart. Use the ".bat" files if you are on Windows, and the ".sh" files if you are on Linux.
 
-Make sure you have Node.js installed, open `setup.bat` then open `run.bat`
+Make sure you have Node.js installed, open `setup.bat` then open `run.bat` (or run `make`)
