@@ -62,7 +62,7 @@ More accurately:
 3. The `self` variable is an instance of the `Card` class as defined in `src\card.js`.
 
 ## Example
-> If you want more examples, there are tons of examples in the form of cards already implemented in the game. Search for cards you know exists in vanilla Hearthstone, that also is added here, and look at it's implementation and try to understand the code.
+> If you want more examples, there is an example folder in the cards folder that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. They are not documented, but are still supported. You can also look at the test cards, but i'd advise against it since they are: undocumented and outdated, but are more concentrated on the specific topic. You can also open an issue / discussion to ask me directly.
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
 ```js
