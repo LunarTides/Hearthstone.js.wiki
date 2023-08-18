@@ -74,9 +74,9 @@ battlecry(plr, game, self) {
 Lets say you have a minion with the description `Battlecry: Deal 2 damage to a minion`. The code for that would be:
 ```js
 battlecry(plr, game, self) {
-    // selectTarget(prompt, careAboutElusiveMinions = false, theSideOfTheBoard = null, theTypeOfTarget = null)
-    let target = game.interact.selectTarget("Deal 2 damage to a minion.", false, null, "minion") // The first argument is the prompt, the second is if it should take `This minion can't be targetted by spells or hero powers` into account. The third is if you should be restricted to an alignment, if this is `null`, you can select your minions or your opponent's minions, if it is `friendly`, you can only select your minions, if it is `enemy` you can only select enemy minions. The fourth argument is if you should be restricted to a type of target, if it is `null`, you can select a minion or a hero, if it is `minion`, you can only select minions, if it is `hero`, you can only select heroes. The third and fourth argument work together
-    if (!target) return -1; // If you didn't select a target (which means they cancelled the selection), refund the card.
+    // selectTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard = null, theTypeOfTarget = null)
+    let target = game.interact.selectTarget("Deal 2 damage to a minion.", self, null, "minion") // The first argument is the prompt, the second is this card (`self`). The third is if you should be restricted to an alignment, if this is `null`, you can select your minions or your opponent's minions, if it is `friendly`, you can only select your minions, if it is `enemy` you can only select enemy minions. The fourth argument is if you should be restricted to a type of target, if it is `null`, you can select a minion or a hero, if it is `minion`, you can only select minions, if it is `hero`, you can only select heroes. The third and fourth argument work together
+    if (!target) return game.constants.REFUND; // If you didn't select a target (which means they cancelled the selection), refund the card.
 
     game.attack(2, target); // Deal 2 damage to the target
 }
