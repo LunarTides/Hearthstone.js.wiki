@@ -12,10 +12,6 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 1. Add any card class specific fields to the `Card` class in `src/card.ts`. For example, `test?: number` after `cooldown?: number = 2`.
 2. Add any code for the card class in `src/card.ts`.
 
-## Updating helper functions
-1. If the card is going on the board, update `src/functions.ts:canBeOnBoard`
-2. If the card has stats, update `src/functions.ts:hasStats`
-
 ## Updating playing cards
 1. Add code for playing the card in `src/game.ts:playCard`.
     1. Add the card class to the switch statement in `play`
@@ -30,8 +26,9 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 1. If the card class exists in vanilla Hearthstone, add code for it in `cardcreator/vanilla/index.ts:create`.
 
 ## Other
-1. Add any code for the card class in `src/game.ts` functions.
-2. Add code for it in `src/interact:getReadableCard`.
+1. If the card is going on the board, update `src/functions.ts:canBeOnBoard`
+2. Add any code for the card class in `src/game.ts` functions.
+3. Add code for it in `src/interact:getReadableCard`.
 
 ## Optional
 1. Add an example card for it.
