@@ -1,5 +1,5 @@
 # Creating a card type:
-See 6c5a14a for an example of a card type being added.
+See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17ff1a0ff14128fe31c040834b3f) for an example of a card type being added.
 
 ## Updating types:
 1. Add the card type to the `CardType` type in `src/types.ts`.
