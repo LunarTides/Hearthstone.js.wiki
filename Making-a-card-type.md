@@ -10,7 +10,6 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 
 ## Updating card class
 1. Add any card class specific fields to the `Card` class in `src/core/card.ts`. For example, `test?: number` after `cooldown?: number = 2`.
-2. Add any code for the card class in `src/core/card.ts`.
 
 ## Updating playing cards
 1. Add code for playing the card in `src/core/game.ts:playCard`.
@@ -26,8 +25,7 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 ## Other
 1. Add it to `src/helper/validator.ts:requiredFieldsTable`. If your type has no specific required field, just add `"[name of type]": [],`. Otherwise, something like this: `"Test": ["test"],`.
 2. If the card is going on the board, update `src/core/functions.ts:canBeOnBoard`
-3. Add any code for the card class in `src/core/game.ts` functions.
-4. Add code for it in `src/core/interact.ts:getReadableCard`.
+3. Add code for it in `src/core/interact.ts:getReadableCard`.
 
 ## Optional
 1. Add an example card for it.
