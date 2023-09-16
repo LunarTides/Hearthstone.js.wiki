@@ -31,3 +31,6 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 1. Add an example card for it.
 2. Add a card class specific command. See the `use` command for an example of how to do this.
 3. Add code for it in `src/core/ai.ts` code for it. (This is optional since it is hard)
+
+# Conclusion
+Congratulations! You now have a basic card type. Of course, at this state the type doesn't do anything special. If you want the type to do more special things, you will have to basically mod the game. Feel free to use the discussions tab to ask for help.
