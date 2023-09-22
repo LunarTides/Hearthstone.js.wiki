@@ -18,9 +18,8 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 
 ## Updating card creators
 1. Add a default function for the card type in `cardcreator/lib.ts:getCardFunction`
-2. Add a function for creating the card class in `cardcreator/custom/index.ts`. Just copy an existing one, like `location()` and change it.
-3. Add the function to `cardcreator/custom/index.ts:main` in the switch statement
-4. If the card class exists in vanilla Hearthstone, add code for it in `cardcreator/vanilla/index.ts:create`.
+2. Add a function for creating the card class in `cardcreator/custom.ts:cardTypeFunctions`. Just copy an existing one, like `Location()` and change it. (make sure it follows the naming convention. the name of the type, capitalized.)
+3. If the card class exists in vanilla Hearthstone, add code for it in `cardcreator/vanilla.ts:create`.
 
 ## Other
 1. Add it to `src/helper/validator.ts:requiredFieldsTable`. If your type has no specific required field, just add `"[name of type]": [],`. Otherwise, something like this: `"Test": ["test"],`.
