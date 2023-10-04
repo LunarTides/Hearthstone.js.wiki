@@ -51,6 +51,7 @@ After all this has been filled out, it will show you where the card file was cre
 
 # Editing Logic
 ![](https://i.imgur.com/XJTkbX8.png)
+> This picture is heavily outdated, but the code part should be similar.
 
 After you have the card open in your favorite code editor, it is time to work on the logic. The card creator should have been able to detect if you want a `battlecry`, `deathrattle`, `cast`, etc... from the description of the card.
 
@@ -58,42 +59,53 @@ Once you are on the line shown in the image above, you can write actual logic. T
 
 More accurately:
 1. The `plr` variable is an instance of the `Player` class as defined in `src\player.js`, look in there for the different functions you can call.
-2. The `game` variable is an instance of the `Game` class as defined in `src\game.js`, ^^^^^^^^^^^^^^^^^^^^^^
-3. The `self` variable is an instance of the `Card` class as defined in `src\card.js`.
+2. The `self` variable is an instance of the `Card` class as defined in `src\card.js`.
 
 ## Example
-> If you want more examples, there is an example folder in the cards folder that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. They are not documented, but are still supported. You can also look at the test cards, but i'd advise against it since they are: undocumented and outdated, but are more concentrated on the specific topic. You can also open an issue / discussion to ask me directly.
+> If you want more examples, there is an example folder in the cards folder that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. ~They are not documented, but are still supported. You can also look at the test cards, but i'd advise against it since they are: undocumented and outdated, but are more concentrated on the specific topic.~ (No longer applies as of the 2.0 update) You can also open an issue / discussion to ask me directly.
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
-```js
-battlecry(plr, game, self) {
+```ts
+battlecry(plr, self) {
     plr.drawCard();
 }
 ```
 ### Two
 Lets say you have a minion with the description `Battlecry: Deal 2 damage to a minion`. The code for that would be:
-```js
-battlecry(plr, game, self) {
-    // selectTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard = null, theTypeOfTarget = null)
-    let target = game.interact.selectTarget("Deal 2 damage to a minion.", self, null, "minion") // The first argument is the prompt, the second is this card (`self`). The third is if you should be restricted to an alignment, if this is `null`, you can select your minions or your opponent's minions, if it is `friendly`, you can only select your minions, if it is `enemy` you can only select enemy minions. The fourth argument is if you should be restricted to a type of target, if it is `null`, you can select a minion or a hero, if it is `minion`, you can only select minions, if it is `hero`, you can only select heroes. The third and fourth argument work together
-    if (!target) return game.constants.REFUND; // If you didn't select a target (which means they cancelled the selection), refund the card.
+```ts
+battlecry(plr, self) {
+    // 'game' is a global variable that you can always use.
+
+    // selectCardTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard: "any" | "friendly" | "enemy")
+    let target = game.interact.selectCardTarget("Deal 2 damage to a minion.", self, "any");
+
+    // If you didn't select a target (which means they cancelled the selection), refund the card.
+    if (!target) return game.constants.REFUND;
 
     game.attack(2, target); // Deal 2 damage to the target
 }
 ```
 ### Three
 Lets say you have a spell with the description `Discover a minion that costs (5) or more`. The code for that would be:
-```js
-cast(plr, game, self) {
+```ts
+cast(plr, self) {
     // Discover needs a list to choose the 3 cards from.
-    let list = game.functions.getCards(); // This will get all the cards currently in the game, excluding uncollectible cards.
-    list = list.filter(c => c.type == "Minion" && c.mana >= 5); // Filter out cards that aren't minions and that cost less than 5.
-    if (list.length == 0) return; // If there are no cards that meet this criteria, stop execution.
+
+    // This will get all the cards currently in the game, excluding uncollectible cards.
+    let list = game.functions.card.getAll();
+
+    // Filter the cards so that only minions that cost 5 or more remains.
+    list = list.filter(c => c.type == "Minion" && c.cost >= 5);
+
+    // If there are no cards that meet this criteria, stop execution.
+    if (list.length == 0) return;
 
     // Discover filters out cards that arent from the player's class. Example: If the player is a Priest, only include Priest and Neutral cards. You can disable this using the flag after `list`.
     // discover(prompt, listOfCardsToChooseFrom, filterOutCardsWithANonMatchingClass = true, amountOfCardsToChooseFrom = 3)
-    let minion = game.interact.discover("Discover a minion that costs (5) or more", list); // Discover a card
-    // minion = minion.imperfectCopy(); // Make a copy of the card. This isn't required since the list is from `functions.getCards`, but do this if you got the list from, for example, the players' hands or decks.
+    let minion = game.interact.discover("Discover a minion that costs (5) or more", list);
+
+    // Make a copy of the card. This is important to prevent "linking".
+    minion = minion.imperfectCopy();
     plr.addToHand(minion);
 }
 ```
