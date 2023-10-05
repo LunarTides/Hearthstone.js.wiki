@@ -17,8 +17,8 @@ See [6c5a14a](https://github.com/LunarTides/Hearthstone.js/commit/6c5a14a9f1df17
 1. Add any card type specific fields to the `Card` class in `src/core/card.ts`. For example, `test?: number` after `cooldown?: number = 2`.
 2. Add code for playing the card in `src/core/game.ts:playCard:typeSpecific`. Copy and paste, for example, `Minion` and change it to do the code you want. (make sure it follows the naming convention. the name of the type, capitalized.)
 3. Add it to `src/helper/validator.ts:requiredFieldsTable`. If your type has no specific required field, just add `"[name of type]": [],`. Otherwise, something like this: `"Test": ["test"],`.
-4. If the card is going on the board, update `src/core/functions.ts:canBeOnBoard`
-5. Add code for it in `src/core/interact.ts:getReadableCard`.
+4. If the card is going on the board, update `src/core/card.ts:canBeOnBoard`
+5. Add code for it in `src/core/interact/card.ts:getReadable`.
 
 ## Optional
 1. Add an example card for it.
