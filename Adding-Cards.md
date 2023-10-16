@@ -74,13 +74,15 @@ battlecry(plr, self) {
 Lets say you have a minion with the description `Battlecry: Deal 2 damage to a minion`. The code for that would be:
 ```ts
 battlecry(plr, self) {
-    // 'game' is a global variable that you can always use.
+    // `game` is a global variable that you can always use.
 
-    // selectCardTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard: "any" | "friendly" | "enemy")
-    let target = game.interact.selectCardTarget("Deal 2 damage to a minion.", self, "any");
+    // selectCardTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard: 'any' | 'friendly' | 'enemy')
+    const target = game.interact.selectCardTarget('Deal 2 damage to a minion.', self, 'any');
 
     // If you didn't select a target (which means they cancelled the selection), refund the card.
-    if (!target) return game.constants.REFUND;
+    if (!target) {
+        return game.constants.refund;
+    }
 
     game.attack(2, target); // Deal 2 damage to the target
 }
@@ -95,14 +97,16 @@ cast(plr, self) {
     let list = game.functions.card.getAll();
 
     // Filter the cards so that only minions that cost 5 or more remains.
-    list = list.filter(c => c.type == "Minion" && c.cost >= 5);
+    list = list.filter(card => card.type == 'Minion' && card.cost >= 5);
 
     // If there are no cards that meet this criteria, stop execution.
-    if (list.length == 0) return;
+    if (list.length == 0) {
+        return;
+    }
 
     // Discover filters out cards that arent from the player's class. Example: If the player is a Priest, only include Priest and Neutral cards. You can disable this using the flag after `list`.
     // discover(prompt, listOfCardsToChooseFrom, filterOutCardsWithANonMatchingClass = true, amountOfCardsToChooseFrom = 3)
-    let minion = game.interact.discover("Discover a minion that costs (5) or more", list);
+    let minion = game.interact.discover('Discover a minion that costs (5) or more', list);
 
     // Make a copy of the card. This is important to prevent "linking".
     minion = minion.imperfectCopy();
