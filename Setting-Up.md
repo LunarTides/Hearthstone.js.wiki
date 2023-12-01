@@ -8,7 +8,7 @@ This is recommended since you can type `git pull` in order to get the newest cha
 2. Navigate to a folder, for example the Downloads folder.
 3. Type `git clone https://github.com/LunarTides/Hearthstone.js`
 4. Navigate into the created folder using the terminal: `cd Hearthstone.js`
-5. Type `git checkout stable`
+5. Type `git checkout stable` (If you want to be on the stable version)
 6. Now whenever a new update gets released, type `git pull` to automatically update to the newest version.
 7. Go to Running
 
