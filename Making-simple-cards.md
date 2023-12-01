@@ -5,15 +5,9 @@ A card blueprint contains many different fields.
 
 ## Common
 ```ts
-name: 'Example Card 1',
+name: 'Example Card',
 ```
-The name has to be unique for every card blueprint. So if you make two different cards, the cards can't have the same name.
-If you have a common name like "Plant", use the display name field (explained down below)
-
-```ts
-displayName: 'Example',
-```
-This is optional. This will be used instead of the name when displaying the card for the user, and it doesn't need to be unique.
+The name of the card
 
 ```ts
 text: 'This card will bake you a cookie!',
@@ -22,7 +16,7 @@ The text should describe what the card does. Take inspiration from how Hearthsto
 
 It is also possible to add tags to text:
 ```ts
-text: '<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow>This has a bright yellow background</bg> <bg:rgb(0, 255, 0)>This has a green background</bg>',
+text: '<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow blue>This has a bright yellow background with blue text</> <bg:rgb(0, 255, 0) fg:red>This has a green background with red text</bg fg>',
 ```
 More information about tags in the tags section.
 
@@ -59,7 +53,7 @@ If a card is uncollectible, you cannot add it to the deck, and it won't appear i
 ```ts
 id: 30,
 ```
-The id of the blueprint. This is the same as name, as it is unique per blueprint (Very important)
+The id of the blueprint. Blueprints should get an id assigned automatically by the card creator library. If it doesn't, the game will warn about it when starting. This is unique per blueprint (Very important)
 
 All of the above fields are REQUIRED for every blueprint. If you forget one, the typescript compiler will be mad.
 
@@ -69,9 +63,10 @@ If you forget one, or add one that shouldn't be there, the Blueprint Validator t
 
 ```ts
 // Required for Minions AND Weapons
-stats: [1, 2],
+attack: 1,
+health: 2,
 ```
-This is the Attack / Health of the minion (In that order).
+This is the Attack / Health of the minion.
 
 ```ts
 // Required for Minions
@@ -99,15 +94,9 @@ This is how long you have to wait before using the location card after using it.
 
 ```ts
 // Required for Hero Cards
-hpText: 'Deal 2 damage.',
+heropowerId: 114,
 ```
-This is the description of the hero power.
-
-```ts
-// Required for Hero Cards
-hpCost: 2,
-```
-This is how much the hero power costs.
+This is the id of the heropower card.
 
 And that is everything you can put in a blueprint. Of course, there are more niche things you would want to do, like colossal cards. If you want to do more specific things, you need abilities.
 
@@ -118,12 +107,13 @@ But first, let's look at a full example card
 
 import { type Blueprint } from '@Game/types.js';
 
-export const BLUEPRINT: Blueprint = {
+export const blueprint: Blueprint = {
     name: 'Minion Example',
-    stats: [1, 2],
     text: 'Just an example card (Does nothing)',
     cost: 1,
     type: 'Minion',
+    attack: 1,
+    health: 2,
     tribe: 'None',
     classes: ['Neutral'],
     rarity: 'Free',
@@ -197,7 +187,7 @@ Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 import assert from 'node:assert';
 import { type Blueprint } from '@Game/types.js';
 
-export const BLUEPRINT: Blueprint = {
+export const blueprint: Blueprint = {
     name: 'Discover Example',
     text: 'Discover a spell.',
     cost: 1,
@@ -221,15 +211,15 @@ export const BLUEPRINT: Blueprint = {
         pool = pool.filter(c => c.type === 'Spell');
 
         // Interact.discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
-        const SPELL = game.interact.card.discover('Discover a spell.', pool);
+        const spell = game.interact.card.discover('Discover a spell.', pool);
 
         // If no card was chosen, refund
-        if (!SPELL) {
-            return game.constants.REFUND;
+        if (!spell) {
+            return game.constants.refund;
         }
 
         // Now we need to actually add the card to the player's hand
-        plr.addToHand(SPELL);
+        plr.addToHand(spell);
         return true;
     },
 
@@ -240,11 +230,11 @@ export const BLUEPRINT: Blueprint = {
         for (let i = 0; i < 50; i++) {
             self.activate('cast');
 
-            const CARD = plr.hand.pop();
+            const card = plr.hand.pop();
 
-            assert(CARD);
-            assert.equal(CARD.type, 'Spell');
-            assert(Boolean(CARD) && game.functions.card.validateClasses(CARD.classes, plr.heroClass));
+            assert(card);
+            assert.equal(card.type, 'Spell');
+            assert(Boolean(card) && game.functions.card.validateClasses(card.classes, plr.heroClass));
         }
     },
 };
