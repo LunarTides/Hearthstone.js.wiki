@@ -255,14 +255,14 @@ Tags can be used for abilities / keywords in descriptions:
 text: '<b>Battlecry:</b> Gain +1/+1 and <b>Rush</b>. <i>(Gets discarded in 2 turns)</i>',
 ```
 
-Tags can also be used in the `game.log` function which is a wrapper for `console.log`:
+Tags can also be used in the `console.log` function which is a wrapper for `console.log`:
 ```ts
-game.log("<red>Error: <yellow>%s</yellow> is not a valid answer</red>", answer);
+console.log("<red>Error: <yellow>%s</yellow> is not a valid answer</red>", answer);
 // Outputs: (In red)Error: (In yellow){answer}(In red) is not a valid answer
 ```
 You can also manually use it in any string you want
 ```ts
 let textToParse = "<green>Success!</green>";
 let text = game.functions.color.fromTags(textToParse);
-game.log(text);
+console.log(text);
 ```
