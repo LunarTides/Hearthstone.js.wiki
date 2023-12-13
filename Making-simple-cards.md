@@ -46,14 +46,14 @@ rarity: 'Legendary',
 As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L47-L52).
 
 ```ts
-uncollectible: false,
+collectible: false,
 ```
-If a card is uncollectible, you cannot add it to the deck, and it won't appear in card pools (handled by the game automatically). An uncollectible card can still be explicitly created by other cards.
+If a card is not collectible (uncollectible), you cannot add it to the deck, and it won't appear in card pools (handled by the game automatically). An uncollectible card can still be explicitly created by other cards.
 
 ```ts
 id: 30,
 ```
-The id of the blueprint. Blueprints should get an id assigned automatically by the card creator library. If it doesn't, the game will warn about it when starting. This is unique per blueprint (Very important)
+The id of the blueprint. Blueprints _should_ get an id assigned automatically by the card creator library. If it doesn't, the game will warn about it when starting. This is unique per blueprint (Very important)
 
 All of the above fields are REQUIRED for every blueprint. If you forget one, the typescript compiler will be mad.
 
@@ -96,7 +96,7 @@ This is how long you have to wait before using the location card after using it.
 // Required for Hero Cards
 heropowerId: 114,
 ```
-This is the id of the heropower card.
+This is the id of the heropower blueprint, which should be a spell.
 
 And that is everything you can put in a blueprint. Of course, there are more niche things you would want to do, like colossal cards. If you want to do more specific things, you need abilities.
 
@@ -112,13 +112,14 @@ export const blueprint: Blueprint = {
     text: 'Just an example card (Does nothing)',
     cost: 1,
     type: 'Minion',
-    attack: 1,
-    health: 2,
-    tribe: 'None',
     classes: ['Neutral'],
     rarity: 'Free',
     uncollectible: true,
     id: 29,
+
+    attack: 1,
+    health: 2,
+    tribe: 'None',
 };
 
 ```
@@ -128,7 +129,7 @@ Abilities will be explained in more detail later.
 
 The first argument will be explained later so we won't use it here.
 ```ts
-// This ability is triggered when the card is created (e.g. At the start of the game, when the player's decks are populated)
+// This ability is triggered when the card is created (e.g. At the start of the game, when the players' decks are populated)
 create(_, self) {
     // The first argument will be explained later so we won't use it here.
     // The second argument is the card itself (not the blueprint).
@@ -138,9 +139,15 @@ create(_, self) {
     self.addKeyword('Divine Shield');
 
     // If we want colossal
-    // The '' will be replaced by this minion when this minion is later played
-    // The other elements are the names (not display names) of other minions.
-    self.addKeyword('Colossal', ['Top Minion', '', 'Bottom Minion']);
+    // The 0 will be replaced by this minion when this minion is later played
+    // The other elements are the ids of the other minions.
+    // This will first summon the card with id 30, then this card, then the card with id 31.
+    // The board will then look like this:
+    // ...
+    // 30 (Example: Left Arm)
+    // This (Example: Colossal Minion)
+    // 31 (Example: Right Arm)
+    self.addKeyword('Colossal', [30, 0, 31]);
 
     self.runes = 'FFB';
 }
@@ -178,7 +185,7 @@ cast(plr, self) {
 }
 ```
 
-There is also the passive ability, which is out of the scope of this page.
+There is also the passive ability, which is out of the scope of this page. (Learn more [here](https://github.com/LunarTides/Hearthstone.js/blob/main/cards/Examples/4/1-passive.ts))
 
 Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 ```ts
@@ -192,11 +199,12 @@ export const blueprint: Blueprint = {
     text: 'Discover a spell.',
     cost: 1,
     type: 'Spell',
-    spellSchool: 'None',
     classes: ['Neutral'],
     rarity: 'Free',
     uncollectible: true,
     id: 51,
+
+    spellSchool: 'None',
 
     cast(plr, self) {
         // Discover a spell
