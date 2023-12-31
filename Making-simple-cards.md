@@ -96,7 +96,7 @@ This is how long you have to wait before using the location card after using it.
 // Required for Hero Cards
 heropowerId: 114,
 ```
-This is the id of the heropower blueprint, which should be a spell.
+This is the id of the heropower blueprint, which should be of type "Heropower".
 
 And that is everything you can put in a blueprint. Of course, there are more niche things you would want to do, like colossal cards. If you want to do more specific things, you need abilities.
 
@@ -114,7 +114,7 @@ export const blueprint: Blueprint = {
     type: 'Minion',
     classes: ['Neutral'],
     rarity: 'Free',
-    uncollectible: true,
+    collectible: false,
     id: 29,
 
     attack: 1,
@@ -144,10 +144,19 @@ create(_, self) {
     // This will first summon the card with id 30, then this card, then the card with id 31.
     // The board will then look like this:
     // ...
-    // 30 (Example: Left Arm)
-    // This (Example: Colossal Minion)
-    // 31 (Example: Right Arm)
-    self.addKeyword('Colossal', [30, 0, 31]);
+    // leftArm30 (Example: Left Arm)
+    // null0 [This] (Example: Colossal Minion)
+    // rightArm31 (/Example: Right Arm)
+    self.addKeyword('Colossal', [game.cardIds.leftArm30, game.cardIds.null0, game.cardIds.rightArm31]);
+
+    // The `game.cardIds` look like this:
+    const cardIds = {
+        null0: 0,
+        // ...
+        leftArm30: 30,
+        rightArm31: 31,
+        // ...
+    };
 
     self.runes = 'FFB';
 }
@@ -201,7 +210,7 @@ export const blueprint: Blueprint = {
     type: 'Spell',
     classes: ['Neutral'],
     rarity: 'Free',
-    uncollectible: true,
+    collectible: false,
     id: 51,
 
     spellSchool: 'None',
