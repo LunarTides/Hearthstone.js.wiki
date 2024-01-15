@@ -1,4 +1,7 @@
-In order to play Hearthstone.js, you will need [Node.js](https://nodejs.org/en/) (>=15.0.0) and optionally [Git](https://git-scm.com/downloads).
+In order to play Hearthstone.js, you will need [Bun](https://bun.sh) (>=1.0.23) and optionally [Git](https://git-scm.com/downloads).
+
+# Getting the correct version of bun
+In a terminal / command prompt, run `bun --version`. If it shows you a number below 1.0.23, run `bun upgrade`, then run `bun --version` again. If it still shows as under 1.0.23, run `bun upgrade --canary`.
 
 # Downloading
 ## Downloading with Git (Recommended)
@@ -19,6 +22,6 @@ This is recommended since you can type `git pull` in order to get the newest cha
 4. Go to Running
 
 # Running
-> If you're using Linux, use `make` instead.
+> If you're using Linux, run `bun install`, `bun run .` instead.
 
 Make sure you have Node.js installed, open `setup.bat` then open `run.bat`.
