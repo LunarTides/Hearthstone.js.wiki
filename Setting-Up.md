@@ -1,8 +1,5 @@
 In order to play Hearthstone.js, you will need [Bun](https://bun.sh) (>=1.0.23) and optionally [Git](https://git-scm.com/downloads).
 
-# Getting the correct version of bun
-In a terminal / command prompt, run `bun --version`. If it shows you a number below 1.0.23, run `bun upgrade`, then run `bun --version` again. If it still shows as under 1.0.23, run `bun upgrade --canary`.
-
 # Downloading
 ## Downloading with Git (Recommended)
 This is recommended since you can type `git pull` in order to get the newest changes instantly instead of redownloading every time.
