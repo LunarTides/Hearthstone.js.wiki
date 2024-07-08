@@ -21,4 +21,4 @@ This is recommended since you can type `git pull` in order to get the newest cha
 # Running
 > If you're using Linux, run `bun install`, `bun run .` instead.
 
-Make sure you have Node.js installed, open `setup.bat` then open `run.bat`.
+Make sure you have Bun installed, open `setup.bat` then open `run.bat`.
