@@ -201,6 +201,7 @@ Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 // Created by Hand
 
 import assert from 'node:assert';
+import { Card } from "@Game/internal.js";
 import { type Blueprint } from '@Game/types.js';
 
 export const blueprint: Blueprint = {
