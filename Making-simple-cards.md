@@ -170,8 +170,8 @@ Here is an example of a battlecry ability
 text: '<b>Battlecry:</b> Gain +1/+1.',
 // ...
 
-// The player argument is the card's owner.
-battlecry(plr, self) {
+// The owner argument is the card's owner.
+battlecry(owner, self) {
     self.addStats(1, 1);
 },
 ```
@@ -184,7 +184,7 @@ text: 'Deal 2 damage to a Minion',
 type: 'Spell',
 // ...
 
-cast(plr, self) {
+cast(owner, self) {
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
     // `game.interact.selectCardTarget` prompts the player to select a card target.
@@ -194,7 +194,7 @@ cast(plr, self) {
 }
 ```
 
-There is also the passive ability, which is out of the scope of this page. (Learn more [here](https://github.com/LunarTides/Hearthstone.js/blob/main/cards/Examples/4/1-passive.ts))
+There is also the passive ability, which is out of the scope for this page. (Learn more [here](https://github.com/LunarTides/Hearthstone.js/blob/main/cards/Examples/4/1-passive.ts))
 
 Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 ```ts
@@ -215,14 +215,14 @@ export const blueprint: Blueprint = {
 
     spellSchool: 'None',
 
-    cast(plr, self) {
+    cast(owner, self) {
         // Discover a spell
 
         // The discover function needs a list of cards to choose from.
         // This list will act like a pool of cards.
 
         // This gets every card from the game, excluding uncollectible cards.
-        let pool = game.functions.card.getAll();
+        let pool = Card.all();
 
         // We need to filter away any non-spell cards.
         pool = pool.filter(c => c.type === 'Spell');
@@ -232,26 +232,26 @@ export const blueprint: Blueprint = {
 
         // If no card was chosen, refund
         if (!spell) {
-            return game.constants.refund;
+            return Card.REFUND;
         }
 
         // Now we need to actually add the card to the player's hand
-        plr.addToHand(spell);
+        owner.addToHand(spell);
         return true;
     },
 
-    test(plr, self) {
-        plr.inputQueue = '1';
-        plr.hand = [];
+    test(owner, self) {
+        owner.inputQueue = '1';
+        owner.hand = [];
 
         for (let i = 0; i < 50; i++) {
             self.activate('cast');
 
-            const card = plr.hand.pop();
+            const card = owner.hand.pop();
 
             assert(card);
             assert.equal(card.type, 'Spell');
-            assert(Boolean(card) && game.functions.card.validateClasses(card.classes, plr.heroClass));
+            assert(Boolean(card) && game.functions.card.validateClasses(card.classes, owner.heroClass));
         }
     },
 };
