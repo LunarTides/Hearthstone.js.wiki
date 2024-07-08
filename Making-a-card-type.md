@@ -1,4 +1,6 @@
 # Creating a card type:
+> This page is likely outdated since it hasn't been updated in a while.
+
 This is one of the most complicated things you can do.
 
 See [c4cb7b3](https://github.com/LunarTides/Hearthstone.js/pull/319/commits/c4cb7b3bf2791906b5f8db17bb73cbdd63ad90c8) for an example of a card type being added.
