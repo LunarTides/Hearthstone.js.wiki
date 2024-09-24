@@ -66,36 +66,36 @@ More accurately:
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
 ```ts
-battlecry(owner, self) {
+async battlecry(owner, self) {
     // Draw 1 card.
-    owner.drawCards(1);
+    await owner.drawCards(1);
 }
 ```
 ### Two
 Lets say you have a minion with the description `Battlecry: Deal 2 damage to a minion`. The code for that would be:
 ```ts
-battlecry(owner, self) {
+async battlecry(owner, self) {
     // `game` is a global variable that you can always use.
 
     // selectCardTarget(prompt, theCardThatCalledTheFunction, theSideOfTheBoard: 'any' | 'friendly' | 'enemy')
-    const target = game.interact.selectCardTarget('Deal 2 damage to a minion.', self, 'any');
+    const target = await game.interact.selectCardTarget("Deal 2 damage to a minion.", self, "any");
 
     // If you didn't select a target (which means they cancelled the selection), refund the card.
     if (!target) {
         return Card.REFUND;
     }
 
-    game.attack(2, target); // Deal 2 damage to the target
+    await game.attack(2, target); // Deal 2 damage to the target
 }
 ```
 ### Three
 Lets say you have a spell with the description `Discover a minion that costs (5) or more`. The code for that would be:
 ```ts
-cast(owner, self) {
+async cast(owner, self) {
     // Discover needs a list to choose the 3 cards from.
 
     // This will get all the cards currently in the game, excluding uncollectible cards.
-    let list = Card.all();
+    let list = await Card.all();
 
     // Filter the cards so that only minions that cost 5 or more remains.
     list = list.filter(card => card.type == 'Minion' && card.cost >= 5);
@@ -107,11 +107,11 @@ cast(owner, self) {
 
     // Discover filters out cards that arent from the player's class. Example: If the player is a Priest, only include Priest and Neutral cards. You can disable this using the flag after `list`.
     // discover(prompt, listOfCardsToChooseFrom, filterOutCardsWithANonMatchingClass = true, amountOfCardsToChooseFrom = 3)
-    let minion = game.interact.card.discover('Discover a minion that costs (5) or more', list);
+    let minion = await game.interact.card.discover('Discover a minion that costs (5) or more', list);
 
     // Make a copy of the card. This is important to prevent "linking".
-    minion = minion.imperfectCopy();
-    owner.addToHand(minion);
+    minion = await minion.imperfectCopy();
+    await owner.addToHand(minion);
 }
 ```
 
