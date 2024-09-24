@@ -5,18 +5,18 @@ A card blueprint contains many different fields.
 
 ## Common
 ```ts
-name: 'Example Card',
+name: "Example Card",
 ```
 The name of the card
 
 ```ts
-text: 'This card will bake you a cookie!',
+text: "This card will bake you a cookie!",
 ```
 The text should describe what the card does. Take inspiration from how Hearthstone by Blizzard (hereby referred to as "Vanilla") describes their cards in the card's description, giving just enough information, without the nuances.
 
 It is also possible to add tags to text:
 ```ts
-text: '<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow blue>This has a bright yellow background with blue text</> <bg:rgb(0, 255, 0) fg:red>This has a green background with red text</bg fg>',
+text: "<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow blue>This has a bright yellow background with blue text</> <bg:rgb(0, 255, 0) fg:red>This has a green background with red text</bg fg>",
 ```
 More information about tags in the tags section.
 
@@ -25,23 +25,23 @@ cost: 1,
 ```
 This is how much the card costs. This is usually in mana.
 
-```js
-type: 'Minion',
+```ts
+type: "Minion",
 ```
 This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L15-L21).
 
 ```ts
-classes: ['Neutral'],
+classes: ["Neutral"],
 ```
 This is the classes that the card belongs to. As of writing this, the valid classes are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L26-L42).
 
 You can have multiple classes like this:
 ```ts
-classes: ['Mage', 'Paladin'],
+classes: ["Mage", "Paladin"],
 ```
 
 ```ts
-rarity: 'Legendary',
+rarity: "Legendary",
 ```
 As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L47-L52).
 
@@ -70,13 +70,13 @@ This is the Attack / Health of the minion.
 
 ```ts
 // Required for Minions
-tribe: 'Beast',
+tribe: "Beast",
 ```
 This is the tribe / race of the minion. As of writing this, the valid tribes are [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L78-L91).
 
 ```ts
 // Required for Spells
-spellSchool: 'Fire',
+spellSchool: "Fire",
 ```
 This is the spell school of the spell. As of writing this, the valid spell schools are [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L65-L73).
 
@@ -108,18 +108,18 @@ But first, let's look at a full example card
 import { type Blueprint } from '@Game/types.js';
 
 export const blueprint: Blueprint = {
-    name: 'Minion Example',
-    text: 'Just an example card (Does nothing)',
+    name: "Minion Example",
+    text: "Just an example card (Does nothing)",
     cost: 1,
-    type: 'Minion',
-    classes: ['Neutral'],
-    rarity: 'Free',
+    type: "Minion",
+    classes: ["Neutral"],
+    rarity: "Free",
     collectible: false,
     id: 29,
 
     attack: 1,
     health: 2,
-    tribe: 'None',
+    tribe: "None",
 };
 
 ```
@@ -130,13 +130,13 @@ Abilities will be explained in more detail later.
 The first argument will be explained later so we won't use it here.
 ```ts
 // This ability is triggered when the card is created (e.g. At the start of the game, when the players' decks are populated)
-create(_, self) {
+async create(_, self) {
     // The first argument will be explained later so we won't use it here.
     // The second argument is the card itself (not the blueprint).
 
     // Let's add a keyword
-    self.addKeyword('Taunt');
-    self.addKeyword('Divine Shield');
+    self.addKeyword("Taunt");
+    self.addKeyword("Divine Shield");
 
     // If we want colossal
     // The 0 will be replaced by this minion when this minion is later played
@@ -147,7 +147,7 @@ create(_, self) {
     // leftArm30 (Example: Left Arm)
     // null0 [This] (Example: Colossal Minion)
     // rightArm31 (/Example: Right Arm)
-    self.addKeyword('Colossal', [game.cardIds.leftArm30, game.cardIds.null0, game.cardIds.rightArm31]);
+    self.addKeyword("Colossal", [game.cardIds.leftArm30, game.cardIds.null0, game.cardIds.rightArm31]);
 
     // The `game.cardIds` look like this:
     const cardIds = {
@@ -158,7 +158,7 @@ create(_, self) {
         // ...
     };
 
-    self.runes = 'FFB';
+    self.runes = "FFB";
 }
 ```
 
@@ -167,30 +167,30 @@ Here is an example of a battlecry ability
 
 ```ts
 // ...
-text: '<b>Battlecry:</b> Gain +1/+1.',
+text: "<b>Battlecry:</b> Gain +1/+1.",
 // ...
 
 // The owner argument is the card's owner.
-battlecry(owner, self) {
-    self.addStats(1, 1);
+async battlecry(owner, self) {
+    await self.addStats(1, 1);
 },
 ```
 
 That was a pretty simple ability example. Here is a more complicated one:
 ```ts
 // ...
-text: 'Deal 2 damage to a Minion',
+text: "Deal 2 damage to a Minion",
 // ...
-type: 'Spell',
+type: "Spell",
 // ...
 
-cast(owner, self) {
+async cast(owner, self) {
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
     // `game.interact.selectCardTarget` prompts the player to select a card target.
     // The prompt is 'Deal 2 damage to a Minion' and the player can select 'any' side.
-    const target = game.interact.selectCardTarget('Deal 2 damage to a Minion', self, 'any');
-    game.attack(2, target);
+    const target = await game.interact.selectCardTarget('Deal 2 damage to a Minion', self, 'any');
+    await game.attack(2, target);
 }
 ```
 
@@ -216,7 +216,7 @@ export const blueprint: Blueprint = {
 
 	spellSchool: "None",
 
-	cast(owner, self) {
+	async cast(owner, self) {
 		// Discover a spell.
 
 		/*
@@ -225,13 +225,13 @@ export const blueprint: Blueprint = {
 		 */
 
 		// This gets every card from the game, excluding uncollectible cards.
-		let pool = Card.all();
+		let pool = await Card.all();
 
 		// We need to filter away any non-spell cards.
 		pool = pool.filter((c) => c.type === "Spell");
 
 		// Interact.discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
-		const spell = game.interact.card.discover("Discover a spell.", pool);
+		const spell = await game.interact.card.discover("Discover a spell.", pool);
 
 		// If no card was chosen, refund
 		if (!spell) {
@@ -239,16 +239,16 @@ export const blueprint: Blueprint = {
 		}
 
 		// Now we need to actually add the card to the player's hand
-		owner.addToHand(spell);
+		await owner.addToHand(spell);
 		return true;
 	},
 
-	test(owner, self) {
+	async test(owner, self) {
 		owner.inputQueue = "1";
 		owner.hand = [];
 
 		for (let i = 0; i < 50; i++) {
-			self.activate("cast");
+			await self.activate("cast");
 
 			const card = owner.hand.pop();
 
@@ -267,7 +267,7 @@ export const blueprint: Blueprint = {
 # Tags
 Tags can be used for abilities / keywords in descriptions:
 ```ts
-text: '<b>Battlecry:</b> Gain +1/+1 and <b>Rush</b>. <i>(Gets discarded in 2 turns)</i>',
+text: "<b>Battlecry:</b> Gain +1/+1 and <b>Rush</b>. <i>(Gets discarded in 2 turns)</i>",
 ```
 
 Tags can also be used in the `console.log` function which is a wrapper for `console.log`:
