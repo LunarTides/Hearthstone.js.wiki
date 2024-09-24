@@ -24,8 +24,8 @@ More information about tags in the tags section.
 cost: 1,
 ```
 This is how much the card costs. This is usually in mana.
-
-```ts
+<!-- This is in a js instead of a ts block so that "type" isn't highlighted red. -->
+```js
 type: "Minion",
 ```
 This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L15-L21).
