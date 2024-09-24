@@ -16,7 +16,7 @@ The text should describe what the card does. Take inspiration from how Hearthsto
 
 It is also possible to add tags to text:
 ```ts
-text: "<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow blue>This has a bright yellow background with blue text</> <bg:rgb(0, 255, 0) fg:red>This has a green background with red text</bg fg>",
+text: "<b>This is bold!</b> <i>This is italic</i> <bg:#FF0000>This has a red background</bg> <bg:bright:yellow blue>This has a bright yellow background with blue text</> <bg:#00FF00 fg:red>This has a green background with red text</bg fg>",
 ```
 More information about tags in the tags section.
 
