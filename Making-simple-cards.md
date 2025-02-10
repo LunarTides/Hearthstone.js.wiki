@@ -280,7 +280,9 @@ console.log("<red>Error: <yellow>%s</yellow> is not a valid answer</red>", answe
 ```
 You can also manually use it in any string you want
 ```ts
+import { parseTags } from "chalk-tags";
+
 let textToParse = "<green>Success!</green>";
-let text = game.functions.color.fromTags(textToParse);
+let text = parseTags(textToParse);
 console.log(text);
 ```
