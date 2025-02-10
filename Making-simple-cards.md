@@ -187,9 +187,9 @@ type: "Spell",
 async cast(owner, self) {
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
-    // `game.interact.selectCardTarget` prompts the player to select a card target.
+    // `promptTargetCard` prompts the player to select a card target.
     // The prompt is 'Deal 2 damage to a Minion' and the player can select 'any' side.
-    const target = await game.interact.selectCardTarget('Deal 2 damage to a Minion', self, 'any');
+    const target = await game.functions.interact.promptTargetCard('Deal 2 damage to a Minion', self, 'any');
     await game.attack(2, target);
 }
 ```
@@ -230,8 +230,11 @@ export const blueprint: Blueprint = {
 		// We need to filter away any non-spell cards.
 		pool = pool.filter((c) => c.type === "Spell");
 
-		// Interact.discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
-		const spell = await game.interact.card.discover("Discover a spell.", pool);
+		// game.functions.card.discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
+		const spell = await game.functions.card.promptDiscover(
+			"Discover a spell.",
+			pool,
+		);
 
 		// If no card was chosen, refund
 		if (!spell) {
