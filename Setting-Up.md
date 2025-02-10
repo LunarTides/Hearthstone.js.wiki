@@ -19,6 +19,6 @@ This is recommended since you can type `git pull` in order to get the newest cha
 4. Go to Running
 
 # Running
-> If you're using Linux, run `bun install`, `bun run .` instead.
+> If you're using Linux, run `bun i`, `bun .` instead.
 
 Make sure you have Bun installed, open `setup.bat` then open `run.bat`.
