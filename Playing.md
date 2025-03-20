@@ -41,7 +41,7 @@ When you attack you can either attack with a minion from your board by typing it
 When using your hero power, the game tells you what your hero power does, and asks for confirmation. If you confirm, you use your hero power.
 
 ## History
-> Look at the history by typing `history`. History, at the time of writing this, is a very new feature and might not work completely as expected.
+> Look at the history by typing `history`.
 
 The history tells you _almost_ everything that has happened up this point. It might be a bit difficult to read, but it's a very useful tool.
 
@@ -49,11 +49,6 @@ The history tells you _almost_ everything that has happened up this point. It mi
 > Concede by typing `concede`.
 
 If you give up and want to concede, run this command. The game will ask for confirmation, and then ends the game.
-
-## View
-> View a minion by typing `view`, then selecting a minion on the board.
-
-This will show information about the minion. This is very outdated and will probably get a rewrite soon.
 
 ## Use
 > Use a location card by typing `use`, then selecting a location card.
