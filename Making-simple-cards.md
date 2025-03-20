@@ -26,24 +26,24 @@ cost: 1,
 This is how much the card costs. This is usually in mana.
 <!-- This is in a js instead of a ts block so that "type" isn't highlighted red. -->
 ```js
-type: "Minion",
+type: Type.Minion,
 ```
-This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L15-L21).
+This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L19-L27).
 
 ```ts
-classes: ["Neutral"],
+classes: [Class.Neutral],
 ```
-This is the classes that the card belongs to. As of writing this, the valid classes are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L26-L42).
+This is the classes that the card belongs to. As of writing this, the valid classes are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L32-L45).
 
 You can have multiple classes like this:
 ```ts
-classes: ["Mage", "Paladin"],
+classes: [Class.Mage, Class.Paladin],
 ```
 
 ```ts
-rarity: "Legendary",
+rarity: Rarity.Legendary,
 ```
-As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L47-L52).
+As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L50-L56).
 
 ```ts
 collectible: false,
@@ -70,15 +70,15 @@ This is the Attack / Health of the minion.
 
 ```ts
 // Required for Minions
-tribe: "Beast",
+tribes: [MinionTribe.Beast],
 ```
-This is the tribe / race of the minion. As of writing this, the valid tribes are [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L78-L91).
+This is the tribes / races of the minion. As of writing this, the valid tribes are [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L85-L99).
 
 ```ts
 // Required for Spells
-spellSchool: "Fire",
+spellSchools: [SpellSchool.Fire],
 ```
-This is the spell school of the spell. As of writing this, the valid spell schools are [here](https://github.com/LunarTides/Hearthstone.js/blob/d70b52e99379d0101e718a2c9aeb39838168dfe3/src/types/card.ts#L65-L73).
+This is the spell schools of the spell. As of writing this, the valid spell schools are [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L71-L80).
 
 ```ts
 // Required for Location Cards
@@ -94,9 +94,9 @@ This is how long you have to wait before using the location card after using it.
 
 ```ts
 // Required for Hero Cards
-heropowerId: 114,
+heropowerId: game.cardIds.fireblast114,
 ```
-This is the id of the heropower blueprint, which should be of type "Heropower".
+This is the id of the heropower blueprint, which should be of type `Heropower`.
 
 And that is everything you can put in a blueprint. Of course, there are more niche things you would want to do, like colossal cards. If you want to do more specific things, you need abilities.
 
@@ -111,15 +111,15 @@ export const blueprint: Blueprint = {
     name: "Minion Example",
     text: "Just an example card (Does nothing)",
     cost: 1,
-    type: "Minion",
-    classes: ["Neutral"],
-    rarity: "Free",
+    type: Type.Minion,
+    classes: [Class.Neutral],
+    rarity: Rarity.Free,
     collectible: false,
     id: 29,
 
     attack: 1,
     health: 2,
-    tribe: "None",
+    tribes: [MinionTribe.None],
 };
 
 ```
@@ -135,8 +135,8 @@ async create(_, self) {
     // The second argument is the card itself (not the blueprint).
 
     // Let's add a keyword
-    self.addKeyword("Taunt");
-    self.addKeyword("Divine Shield");
+    self.addKeyword(Keyword.Taunt);
+    self.addKeyword(Keyword.DivineShield);
 
     // If we want colossal
     // The 0 will be replaced by this minion when this minion is later played
@@ -147,7 +147,11 @@ async create(_, self) {
     // leftArm30 (Example: Left Arm)
     // null0 [This] (Example: Colossal Minion)
     // rightArm31 (/Example: Right Arm)
-    self.addKeyword("Colossal", [game.cardIds.leftArm30, game.cardIds.null0, game.cardIds.rightArm31]);
+    self.addKeyword(Keyword.Colossal, [
+        game.cardIds.leftArm30,
+        game.cardIds.null0,
+        game.cardIds.rightArm31,
+    ]);
 
     // The `game.cardIds` look like this:
     const cardIds = {
@@ -181,15 +185,15 @@ That was a pretty simple ability example. Here is a more complicated one:
 // ...
 text: "Deal 2 damage to a Minion",
 // ...
-type: "Spell",
+type: Type.Spell,
 // ...
 
 async cast(owner, self) {
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
-    // `promptTargetCard` prompts the player to select a card target.
-    // The prompt is 'Deal 2 damage to a Minion' and the player can select 'any' side.
-    const target = await game.functions.interact.promptTargetCard('Deal 2 damage to a Minion', self, 'any');
+    // `prompt.targetCard` prompts the player to select a card target.
+    // The prompt is 'Deal 2 damage to a Minion' and the player can select any side.
+    const target = await game.functions.interact.prompt.targetCard('Deal 2 damage to a Minion', self, TargetAlignment.Any);
     await game.attack(2, target);
 }
 ```
@@ -201,20 +205,28 @@ Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 // Created by Hand
 
 import assert from "node:assert";
-import { Card } from "@Game/internal.js";
-import type { Blueprint } from "@Game/types.js";
+import { Card } from "@Game/card.ts";
+import {
+	Ability,
+	type Blueprint,
+	Class,
+	Rarity,
+	SpellSchool,
+	Type,
+} from "@Game/types.ts";
 
 export const blueprint: Blueprint = {
 	name: "Discover Example",
 	text: "Discover a spell.",
 	cost: 1,
-	type: "Spell",
-	classes: ["Neutral"],
-	rarity: "Free",
+	type: Type.Spell,
+	classes: [Class.Neutral],
+	rarity: Rarity.Free,
 	collectible: false,
+	tags: [],
 	id: 51,
 
-	spellSchool: "None",
+	spellSchools: [SpellSchool.None],
 
 	async cast(owner, self) {
 		// Discover a spell.
@@ -227,21 +239,21 @@ export const blueprint: Blueprint = {
 		// This gets every card from the game, excluding uncollectible cards.
 		let pool = await Card.all();
 
-		// We need to filter away any non-spell cards.
-		pool = pool.filter((c) => c.type === "Spell");
+		// Filter the pool to only include spells.
+		pool = pool.filter((c) => c.type === Type.Spell);
 
-		// game.functions.card.discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
-		const spell = await game.functions.card.promptDiscover(
+		// discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
+		const spell = await game.functions.interact.prompt.discover(
 			"Discover a spell.",
 			pool,
 		);
 
-		// If no card was chosen, refund
+		// If no card was chosen, refund.
 		if (!spell) {
 			return Card.REFUND;
 		}
 
-		// Now we need to actually add the card to the player's hand
+		// Now we need to actually add the card to the player's hand.
 		await owner.addToHand(spell);
 		return true;
 	},
@@ -251,9 +263,9 @@ export const blueprint: Blueprint = {
 		owner.hand = [];
 
 		for (let i = 0; i < 50; i++) {
-			await self.activate("cast");
+			await self.trigger(Ability.Cast);
 
-			const card = owner.hand.pop();
+			const card = await owner.popFromHand();
 
 			assert(card);
 			assert.equal(card.type, "Spell");
