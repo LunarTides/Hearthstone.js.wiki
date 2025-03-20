@@ -9,7 +9,7 @@ Adding a class in Hearthstone.js is surprisingly easy. Here's how:
     3. `What should the name of the hero power be?`: What the name of the hero power should be (eg: '[Fireblast](https://hearthstone.wiki.gg/wiki/Fireblast)')
     4. `What should the description of the hero power be?`: What the description of the hero power should be (eg: `Deal 1 damage.`)
     4. `How much should the hero power cost?`: What the hero power should cost. For all classes except Demon Hunter, this is 2. Just press enter to apply the default.
-5. Open the specified path in your favorite code editor.
-6. Add logic to the `cast` ability and add text to it.
+5. Open the specified heropower path in your favorite code editor.
+6. Add logic to the `heropower` ability and add text to it.
 
 And that's it. Now if you put `Class Name` in a new card, it works.
