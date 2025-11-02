@@ -59,7 +59,7 @@ All of the above fields are REQUIRED for every blueprint. If you forget one, the
 
 ## Type Specific
 There also exists type-specific fields. Whether these fields are required or not depends on the type of the blueprint.
-If you forget one, or add one that shouldn't be there, the Blueprint Validator that runs at start will be mad.
+If you forget one, or add one that shouldn't be there, the Blueprint Validator that runs at start will be mad, and will tell you what you need to change to get it working.
 
 ```ts
 // Required for Minions AND Weapons
@@ -129,7 +129,7 @@ Abilities will be explained in more detail later.
 
 The first argument will be explained later so we won't use it here.
 ```ts
-// This ability is triggered when the card is created (e.g. At the start of the game, when the players' decks are populated)
+// This ability is triggered when the card is created (e.g. At the start of the game, when the players' decks are populated.)
 async create(_, self) {
     // The first argument will be explained later so we won't use it here.
     // The second argument is the card itself (not the blueprint).
@@ -139,7 +139,7 @@ async create(_, self) {
     self.addKeyword(Keyword.DivineShield);
 
     // If we want colossal
-    // The 0 will be replaced by this minion when this minion is later played
+    // The 0 will be replaced by this minion.
     // The other elements are the ids of the other minions.
     // This will first summon the card with id 30, then this card, then the card with id 31.
     // The board will then look like this:
@@ -167,15 +167,14 @@ async create(_, self) {
 ```
 
 ## Abilites
-Here is an example of a battlecry ability
+Here is an example of a battlecry ability.
 
 ```ts
 // ...
 text: "<b>Battlecry:</b> Gain +1/+1.",
 // ...
 
-// The owner argument is the card's owner.
-async battlecry(owner, self) {
+async battlecry(_, self) {
     await self.addStats(1, 1);
 },
 ```
@@ -188,12 +187,21 @@ text: "Deal 2 damage to a Minion",
 type: Type.Spell,
 // ...
 
-async cast(owner, self) {
+async cast(_, self) {
+    // The owner argument is the card's owner.
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
     // `prompt.targetCard` prompts the player to select a card target.
-    // The prompt is 'Deal 2 damage to a Minion' and the player can select any side.
-    const target = await game.functions.interact.prompt.targetCard('Deal 2 damage to a Minion', self, TargetAlignment.Any);
+    // The prompt is 'Deal 2 damage to a Minion' and the player can select any side (alignment).
+    const target = await game.functions.interact.prompt.targetCard("Deal 2 damage to a Minion", self, { alignment: "any" });
+    
+    // It's important to make sure that the player actually chose a target instead of choosing to go back.
+    if (!target) {
+        // By returning `Card.REFUND`, the game will give the card back to the player and refund the cost. It would be like they never played the card at all.
+        return Card.REFUND;
+    }
+
+    // Use the `game.attack` method to deal damage. This handles all edge-cases for you, so use this unless you have a good reason not to.
     await game.attack(2, target);
 }
 ```
@@ -207,74 +215,75 @@ Here is a finished example card (gotten from 'cards/Examples/3/2-discover.ts'):
 import assert from "node:assert";
 import { Card } from "@Game/card.ts";
 import {
-	Ability,
-	type Blueprint,
-	Class,
-	Rarity,
-	SpellSchool,
-	Type,
+    Ability,
+    type Blueprint,
+    Class,
+    Rarity,
+    SpellSchool,
+    Type,
 } from "@Game/types.ts";
 
 export const blueprint: Blueprint = {
-	name: "Discover Example",
-	text: "Discover a spell.",
-	cost: 1,
-	type: Type.Spell,
-	classes: [Class.Neutral],
-	rarity: Rarity.Free,
-	collectible: false,
-	tags: [],
-	id: 51,
+    name: "Discover Example",
+    text: "Discover a spell.",
+    cost: 1,
+    type: Type.Spell,
+    classes: [Class.Neutral],
+    rarity: Rarity.Free,
+    collectible: false,
+    tags: [],
+    id: 51,
 
-	spellSchools: [SpellSchool.None],
+    spellSchools: [SpellSchool.None],
 
-	async cast(owner, self) {
-		// Discover a spell.
+    // The owner argument is the card's owner. It allows you to mess with the card's player.
+    async cast(owner, self) {
+        // Discover a spell.
 
-		/*
-		 * The discover function needs a list of cards to choose from.
-		 * This list will act like a pool of cards.
-		 */
+        /*
+         * The discover function needs a list of cards to choose from.
+         * This list will act like a pool of cards.
+         */
 
-		// This gets every card from the game, excluding uncollectible cards.
-		let pool = await Card.all();
+        // This gets every card from the game, excluding uncollectible cards.
+        let pool = await Card.all();
 
-		// Filter the pool to only include spells.
-		pool = pool.filter((c) => c.type === Type.Spell);
+        // Filter the pool to only include spells.
+        pool = pool.filter((c) => c.type === Type.Spell);
 
-		// discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
-		const spell = await game.functions.interact.prompt.discover(
-			"Discover a spell.",
-			pool,
-		);
+        // discover(prompt, pool, ifItShouldFilterAwayCardsThatAreNotThePlayersClass = true, amountOfCardsToChooseFrom = 3)
+        const spell = await game.functions.interact.prompt.discover(
+            "Discover a spell.",
+            pool,
+        );
 
-		// If no card was chosen, refund.
-		if (!spell) {
-			return Card.REFUND;
-		}
+        // If no card was chosen, refund.
+        if (!spell) {
+            return Card.REFUND;
+        }
 
-		// Now we need to actually add the card to the player's hand.
-		await owner.addToHand(spell);
-		return true;
-	},
+        // Now we need to actually add the card to the player's hand.
+        await owner.addToHand(spell);
+        return true;
+    },
 
-	async test(owner, self) {
-		owner.inputQueue = "1";
-		owner.hand = [];
+    async test(owner, self) {
+        owner.inputQueue = "1";
+        owner.hand = [];
 
-		for (let i = 0; i < 50; i++) {
-			await self.trigger(Ability.Cast);
+        for (let i = 0; i < 50; i++) {
+            await self.trigger(Ability.Cast);
 
-			const card = await owner.popFromHand();
+            const card = await owner.popFromHand();
 
-			assert(card);
-			assert.equal(card.type, "Spell");
-			assert(
-				Boolean(card) &&
-					game.functions.card.validateClasses(card.classes, owner.heroClass),
-			);
-		}
-	},
+            assert(card);
+            assert.equal(card.type, "Spell");
+            assert(
+                Boolean(card) &&
+                game.functions.card.validateClasses(card.classes, owner.heroClass),
+            );
+        }
+    },
 };
 
 ```
