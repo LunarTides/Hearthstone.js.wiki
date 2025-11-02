@@ -16,10 +16,10 @@ If you plan on adding a card that is already implemented in vanilla Hearthstone.
 ![hsjscccminion](https://github.com/LunarTides/Hearthstone.js/assets/31688109/c7635dab-3189-4563-b134-b0d6c3957297)
 1. `Type` needs to be `Minion`.
 2. `Name` is the name of the card.
-3. `Text` can be whatever you want. In the picture above i use `<b>Battlecry:</b> If...`, the `<b>` means Bold and the `</b>` stops the bolding. There are a lot more tags like this, so keep that in mind. You don't have to use tags, it just makes it look better.
-4. `Cost` is very self explanatory.
-5. `Classes` is the class the minion belongs to. Example: `Priest`, `Hunter`, `Mage`, etc... (No multiclass support in the custom card creator yet)
-6. `Rarity` is also self explanatory.
+3. `Text` can be whatever you want. In the picture above i use `<b>Battlecry:</b> If...`. The `<b>` means Bold and the `</b>` stops the bolding. There are a lot more tags like this, so keep that in mind. You don't have to use tags, it just makes it look better.
+4. `Cost` is how much the card should cost, usually in mana.
+5. `Classes` is the class the minion belongs to. Example: `Priest`, `Hunter`, `Mage`, etc... Use commas (`,`) to add multiple classes.
+6. `Rarity` is the rarity of the card. Keep your spelling in mind.
 7. `Keywords` is the keywords a minion has. Example: `Taunt`, `Rush`, `Divine Spirit`, etc... Your input should look like this: `Keyword1, Keyword2, Keyword3, ...`.
 8. `Attack` is the amount of attack that the minion has.
 9. `Health` is the amount of health that the minion has.
