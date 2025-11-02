@@ -62,7 +62,7 @@ More accurately:
 2. The `self` variable is an instance of the `Card` class as defined in `src/card.js`.
 
 ## Example
-> If you want more examples, there is an example folder in the cards folder that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. You can also open an issue / discussion to ask me directly.
+> If you want more examples, [there is an example folder in the cards folder](https://github.com/LunarTides/Hearthstone.js/tree/main/cards/Examples) that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. You can also open an issue / discussion to ask me directly.
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
 ```ts
