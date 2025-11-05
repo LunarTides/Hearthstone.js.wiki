@@ -55,18 +55,18 @@ After all this has been filled out, it will show you where the card file was cre
 
 After you have the card open in your favorite code editor, it is time to work on the logic. The card creator should have been able to detect if you want a `battlecry`, `deathrattle`, `cast`, etc... from the description of the card.
 
-The `owner` variable is the player the card belongs to, the global `game` variable is the entire game (you can also access the functions module from this), the `self` variable is the actual card played. Look at the source code for different things you can do.
+The `self` variable is the actual card played, the `owner` variable is the player the card belongs to, and the global `game` variable is the entire game (you can also access the functions module from this). Look at the source code for different things you can do.
 
 More accurately:
-1. The `owner` variable is an instance of the `Player` class as defined in `src/player.js`, look in there for the different functions you can call.
-2. The `self` variable is an instance of the `Card` class as defined in `src/card.js`.
+1. The `self` variable is an instance of the `Card` class as defined in `src/card.ts`.
+2. The `owner` variable is an instance of the `Player` class as defined in `src/player.ts`, look in there for the different functions you can call.
 
 ## Example
 > If you want more examples, [there is an example folder in the cards folder](https://github.com/LunarTides/Hearthstone.js/tree/main/cards/Examples) that shows you some basics. I highly recommend checking that out. If there is anything you need that isn't shown in the example cards, consult the cards that are already implemented. You can also open an issue / discussion to ask me directly.
 ### One
 Lets say you have a minion with the description `Battlecry: Draw a card`. The code for that would be:
 ```ts
-async battlecry(owner, self) {
+async battlecry(self, owner) {
     // Draw 1 card.
     await owner.drawCards(1);
 }
@@ -74,7 +74,7 @@ async battlecry(owner, self) {
 ### Two
 Lets say you have a minion with the description `Battlecry: Deal 2 damage to a minion`. The code for that would be:
 ```ts
-async battlecry(owner, self) {
+async battlecry(self, owner) {
     // `game` is a global variable that you can always use.
 
     // targetCard(prompt, theCardThatCalledTheFunction, options)
@@ -91,7 +91,7 @@ async battlecry(owner, self) {
 ### Three
 Lets say you have a spell with the description `Discover a minion that costs (5) or more`. The code for that would be:
 ```ts
-async cast(owner, self) {
+async cast(self, owner) {
     // Discover needs a list to choose the 3 cards from.
 
     // This will get all the cards currently in the game, excluding uncollectible cards.
