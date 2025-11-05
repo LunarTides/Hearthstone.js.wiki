@@ -127,12 +127,12 @@ export const blueprint: Blueprint = {
 ## Create
 Abilities will be explained in more detail later.
 
-The first argument will be explained later so we won't use it here.
+The second argument will be explained later so we won't use it here.
 ```ts
 // This ability is triggered when the card is created (e.g. At the start of the game, when the players' decks are populated.)
-async create(_, self) {
-    // The first argument will be explained later so we won't use it here.
-    // The second argument is the card itself (not the blueprint).
+async create(self, _) {
+    // The first argument is the card itself (not the blueprint).
+    // The second argument will be explained later so we won't use it here.
 
     // Let's add a keyword
     self.addKeyword(Keyword.Taunt);
@@ -174,7 +174,7 @@ Here is an example of a battlecry ability.
 text: "<b>Battlecry:</b> Gain +1/+1.",
 // ...
 
-async battlecry(_, self) {
+async battlecry(self, _) {
     await self.addStats(1, 1);
 },
 ```
@@ -187,8 +187,7 @@ text: "Deal 2 damage to a Minion",
 type: Type.Spell,
 // ...
 
-async cast(_, self) {
-    // The owner argument is the card's owner.
+async cast(self, _) {
     // The `game` variable is a super-global variable (you can access it from any file without getting it from anywhere)
 
     // `prompt.targetCard` prompts the player to select a card target.
@@ -236,8 +235,8 @@ export const blueprint: Blueprint = {
 
     spellSchools: [SpellSchool.None],
 
-    // The owner argument is the card's owner. It allows you to mess with the card's player.
-    async cast(owner, self) {
+    // The second argument is the card's owner. It allows you to mess with the card's player.
+    async cast(self, owner) {
         // Discover a spell.
 
         /*
@@ -267,7 +266,7 @@ export const blueprint: Blueprint = {
         return true;
     },
 
-    async test(owner, self) {
+    async test(self, owner) {
         owner.inputQueue = "1";
         owner.hand = [];
 
