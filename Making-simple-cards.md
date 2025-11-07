@@ -28,12 +28,12 @@ This is how much the card costs. This is usually in mana.
 ```js
 type: Type.Minion,
 ```
-This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L19-L27).
+This is the type of the card. As of writing this, the valid types are: [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/src/types/card.ts#L56-L65).
 
 ```ts
 classes: [Class.Neutral],
 ```
-This is the classes that the card belongs to. As of writing this, the valid classes are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L32-L45).
+This is the classes that the card belongs to. As of writing this, the valid classes are: [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/src/types/card.ts#L70-L83).
 
 You can have multiple classes like this:
 ```ts
@@ -43,7 +43,7 @@ classes: [Class.Mage, Class.Paladin],
 ```ts
 rarity: Rarity.Legendary,
 ```
-As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L50-L56).
+As of writing this, the valid rarities are: [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/src/types/card.ts#L88-L94).
 
 ```ts
 collectible: false,
@@ -72,13 +72,13 @@ This is the Attack / Health of the minion.
 // Required for Minions
 tribes: [MinionTribe.Beast],
 ```
-This is the tribes / races of the minion. As of writing this, the valid tribes are [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L85-L99).
+This is the tribes / races of the minion. As of writing this, the valid tribes are [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/src/types/card.ts#L123-L137).
 
 ```ts
 // Required for Spells
 spellSchools: [SpellSchool.Fire],
 ```
-This is the spell schools of the spell. As of writing this, the valid spell schools are [here](https://github.com/LunarTides/Hearthstone.js/blob/64fa4cb7f83bf437cad390454106de2858b19389/src/types/card.ts#L71-L80).
+This is the spell schools of the spell. As of writing this, the valid spell schools are [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/src/types/card.ts#L109-L118).
 
 ```ts
 // Required for Location Cards
@@ -97,6 +97,12 @@ This is how long you have to wait before using the location card after using it.
 heropowerId: game.cardIds.fireblast114,
 ```
 This is the id of the heropower blueprint, which should be of type `Heropower`.
+
+```ts
+// Required for Enchantment Cards
+enchantmentPriority: EnchantmentPriority.Normal,
+```
+This is how the game should prioritize the enchantment. See a more complete example [here](https://github.com/LunarTides/Hearthstone.js/blob/fcc01aac014e41d2e91a0f9d134392f91939ae9b/cards/Examples/4/2a-enchantment.ts#L28-L40).
 
 And that is everything you can put in a blueprint. Of course, there are more niche things you would want to do, like colossal cards. If you want to do more specific things, you need abilities.
 
@@ -144,21 +150,21 @@ async create(self, _) {
     // This will first summon the card with id 30, then this card, then the card with id 31.
     // The board will then look like this:
     // ...
-    // leftArm30 (Example: Left Arm)
-    // null0 [This] (Example: Colossal Minion)
-    // rightArm31 (/Example: Right Arm)
+    // leftArm_30 (Example: Left Arm)
+    // null_0 [This] (Example: Colossal Minion)
+    // rightArm_31 (/Example: Right Arm)
     self.addKeyword(Keyword.Colossal, [
-        game.cardIds.leftArm30,
-        game.cardIds.null0,
-        game.cardIds.rightArm31,
+        game.cardIds.leftArm_30,
+        game.cardIds.null_0,
+        game.cardIds.rightArm_31,
     ]);
 
     // The `game.cardIds` look like this:
     const cardIds = {
-        null0: 0,
+        null_0: 0,
         // ...
-        leftArm30: 30,
-        rightArm31: 31,
+        leftArm_30: 30,
+        rightArm_31: 31,
         // ...
     };
 
