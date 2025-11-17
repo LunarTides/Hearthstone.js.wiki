@@ -78,7 +78,7 @@ async battlecry(self, owner) {
     // `game` is a global variable that you can always use.
 
     // targetCard(prompt, theCardThatCalledTheFunction, options)
-    const target = await game.functions.interact.prompt.targetCard("Deal 2 damage to a minion.", self, { alignment: "any" );
+    const target = await game.prompt.targetCard("Deal 2 damage to a minion.", self, { alignment: "any" );
 
     // If you didn't select a target (which means they cancelled the selection), refund the card.
     if (!target) {
@@ -107,7 +107,7 @@ async cast(self, owner) {
 
     // Discover filters out cards that arent from the player's class. Example: If the player is a Priest, only include Priest and Neutral cards. You can disable this using the flag after `list`.
     // discover(prompt, listOfCardsToChooseFrom, filterOutCardsWithANonMatchingClass = true, amountOfCardsToChooseFrom = 3)
-    let minion = await game.functions.interact.prompt.discover("Discover a minion that costs (5) or more", list);
+    let minion = await game.prompt.discover("Discover a minion that costs (5) or more", list);
 
     // Make a copy of the card. This is important to prevent "linking".
     minion = await minion.imperfectCopy();
