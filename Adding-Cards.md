@@ -98,7 +98,7 @@ async cast(self, owner) {
     let list = await Card.all();
 
     // Filter the cards so that only minions that cost 5 or more remains.
-    list = list.filter(card => card.type == 'Minion' && card.cost >= 5);
+    list = list.filter(card => card.type === CardType.Minion && card.cost >= 5);
 
     // If there are no cards that meet this criteria, stop execution.
     if (list.length == 0) {
