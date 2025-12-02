@@ -198,7 +198,7 @@ async cast(self, _) {
 
     // `prompt.targetCard` prompts the player to select a card target.
     // The prompt is 'Deal 2 damage to a Minion' and the player can select any side (alignment).
-    const target = await game.prompt.targetCard("Deal 2 damage to a Minion", self, { alignment: "any" });
+    const target = await game.prompt.targetCard("Deal 2 damage to a Minion", self);
     
     // It's important to make sure that the player actually chose a target instead of choosing to go back.
     if (!target) {
