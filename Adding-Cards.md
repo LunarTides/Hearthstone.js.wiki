@@ -77,8 +77,8 @@ Lets say you have a minion with the description `Battlecry: Deal 2 damage to a m
 async battlecry(self, owner) {
     // `game` is a global variable that you can always use.
 
-    // targetCard(prompt, theCardThatCalledTheFunction, options)
-    const target = await game.prompt.targetCard("Deal 2 damage to a minion.", self, { alignment: "any" );
+    // targetCard(prompt, theCardThatCalledTheFunction, flags)
+    const target = await game.prompt.targetCard("Deal 2 damage to a minion.", self);
 
     // If you didn't select a target (which means they cancelled the selection), refund the card.
     if (!target) {
