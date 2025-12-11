@@ -1,3 +1,6 @@
+> [!WARNING]
+> Most of this no longer applies as of 4.0.0. An updated version of this wiki will be created in the future. ([#435](https://github.com/LunarTides/Hearthstone.js/issues/435))
+
 > Adding cards can be difficult, if you're going to add a card with logic, you should have some experience with TypeScript.
 
 In order to add a card. It is highly recommended to use the Card Creator Tool.
