@@ -1,3 +1,6 @@
+> [!WARNING]
+> Most of this no longer applies as of 4.0.0. An updated version of this wiki will be created in the future. ([#435](https://github.com/LunarTides/Hearthstone.js/issues/435))
+
 In order to make a deck, use the Deck Creator Tool.
 1. Open the Hearthstone.js Runner.
 2. Type "deck" or "d" to open the Deck Creator.
