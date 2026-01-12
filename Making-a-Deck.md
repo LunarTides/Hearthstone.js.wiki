@@ -1,5 +1,5 @@
 > [!WARNING]
-> Most of this no longer applies as of 4.0.0. An updated version of this wiki is in progress: https://hs.lunartides.dev ([#447](https://github.com/LunarTides/Hearthstone.js/issues/447))
+> Most of this no longer applies as of 4.0.0. An updated version of this wiki is in progress: https://hs.lunartides.dev/guides/creating/decks/use/ ([#447](https://github.com/LunarTides/Hearthstone.js/issues/447))
 
 In order to make a deck, use the Deck Creator Tool.
 1. Open the Hearthstone.js Runner.
