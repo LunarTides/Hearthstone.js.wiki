@@ -1,5 +1,5 @@
 > [!WARNING]
-> Most of this no longer applies as of 4.0.0. An updated version of this wiki will be created in the future. ([#435](https://github.com/LunarTides/Hearthstone.js/issues/435))
+> Most of this no longer applies as of 4.0.0. An updated version of this wiki is in progress: https://hs.lunartides.dev ([#447](https://github.com/LunarTides/Hearthstone.js/issues/447))
 
 # Creating a card type:
 > This page is likely outdated since it hasn't been updated in a while.
