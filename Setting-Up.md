@@ -1,3 +1,6 @@
+> [!WARNING]
+> Outdated. See https://hs.lunartides.dev/guides/installation/ (WIP)
+
 In order to play Hearthstone.js, you will need [Bun](https://bun.sh) (>=1.0.23) and optionally [Git](https://git-scm.com/downloads).
 
 # Downloading
