@@ -1,5 +1,5 @@
 > [!WARNING]
-> Most of this no longer applies as of 4.0.0. An updated version of this wiki is in progress: https://hs.lunartides.dev ([#447](https://github.com/LunarTides/Hearthstone.js/issues/447))
+> Most of this no longer applies as of 4.0.0. An updated version of this wiki is in progress: https://hs.lunartides.dev/guides/creating/classes/use/ ([#447](https://github.com/LunarTides/Hearthstone.js/issues/447))
 
 Adding a class in Hearthstone.js is surprisingly easy. Here's how:
 
