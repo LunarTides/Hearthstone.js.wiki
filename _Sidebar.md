@@ -1,18 +1,18 @@
 ## Playing
-[Home](https://github.com/LunarTides/Hearthstone.js/wiki)
+[Home](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki)
 
-[Setting Up](https://github.com/LunarTides/Hearthstone.js/wiki/Setting-Up)
+[Setting Up](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Setting-Up)
 
-[Playing](https://github.com/LunarTides/Hearthstone.js/wiki/Playing)
+[Playing](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Playing)
 
 ## Adding Things
-[Adding Cards](https://github.com/LunarTides/Hearthstone.js/wiki/Adding-Cards)
+[Adding Cards](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Adding-Cards)
 
-[Making a Deck](https://github.com/LunarTides/Hearthstone.js/wiki/Making-a-Deck)
+[Making a Deck](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Making-a-Deck)
 
-[Adding a Class](https://github.com/LunarTides/Hearthstone.js/wiki/Adding-a-Class)
+[Adding a Class](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Adding-a-Class)
 
-[Making a Card Type](https://github.com/LunarTides/Hearthstone.js/wiki/Making-a-card-type)
+[Making a Card Type](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Making-a-card-type)
 
 ## Adding Cards
-[Making simple Cards](https://github.com/LunarTides/Hearthstone.js/wiki/Making-simple-cards)
+[Making simple Cards](https://git.lunartides.dev/LunarTides/Hearthstone.js/wiki/Making-simple-cards)
